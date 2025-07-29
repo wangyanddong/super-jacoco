@@ -53,7 +53,7 @@ public class CodeCloneExecutor {
             coverageReport.setRequestStatus(Constants.JobStatus.CLONE_DONE.val());
         } catch (Exception e) {
             log.error("下载代码发生异常:{}", coverageReport.getUuid(), e);
-            coverageReport.setErrMsg("下载代码发生异常:" + e.getMessage());
+            coverageReport.setErrMsg("下载代码发hi 生异常:" + e.getMessage());
             coverageReport.setRequestStatus(Constants.JobStatus.CLONE_FAIL.val());
         }
     }

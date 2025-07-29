@@ -352,18 +352,42 @@ public class CodeCovServiceImpl implements CodeCovService {
                 // 单模块的时候没有moduleList
                 if (moduleList.length == 0) {
                     builder.append("--sourcefiles ./src/main/java/ ");
-                    builder.append("--classfiles ./target/classes/com/ ");
+                    builder.append("--classfiles ./target/classes/ai/ ");
+
                 } else {
                     // 多模块
                     for (String module : moduleList) {
-                        builder.append("--sourcefiles ./" + module + "/src/main/java/ ");
-                        builder.append("--classfiles ./" + module + "/target/classes/com/ ");
+//                        builder.append("--sourcefiles ./src/main/java/ ");
+//                        builder.append("--classfiles ./target/classes/ai/ ");
+
+                        if (module.equals("local-server-print") || module.equals("local-server-print-domain") || module.equals("local-server-common") || module.equals("local-server-starter") || module.equals("local-server-app") || module.equals("local-server-infrastructure")) {
+                            builder.append(" --sourcefiles ./" + module + "/src/main/java/");
+                            builder.append(" --classfiles ./" + module + "/target/classes/");
+                        }
+                        else if(module.equals("local-server-management")){
+                            builder.append(" --sourcefiles ./" + module + "/domain/src/main/java/");
+                            builder.append(" --classfiles ./" + module + "/domain/target/classes/");
+
+                        }
+                        else {
+                            builder.append(" --sourcefiles ./" + module + "/domain/src/main/java/");
+                            builder.append(" --classfiles ./" + module + "/domain/target/classes/");
+                            builder.append(" --sourcefiles ./" + module + "/infra/src/main/java/");
+                            builder.append(" --classfiles ./" + module + "/infra/target/classes/");
+                        }
+
                     }
                 }
-                if (!StringUtils.isEmpty(coverageReport.getDiffMethod())) {
-                    builder.append("--diffFile " + coverageReport.getDiffMethod());
-
+//                if (!StringUtils.isEmpty(coverageReport.getDiffMethod())) {
+//                    builder.append("--diffFile " + coverageReport.getDiffMethod());
+//
+//                }
+                if (coverageReport.getType() == 2) {
+                    log.info("================进入增量模式==============");
+                    builder.append(" --diffFile " + coverageReport.getDiffMethod());
+                    log.info("================增量=============" + builder.toString());
                 }
+
                 builder.append(" --html ./jacocoreport/ --encoding utf-8 --name " + reportName + ">>" + logFile);
                 int covExitCode = CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&" + builder.toString()}, CMD_TIMEOUT);
                 File reportFile = new File(deployInfoEntity.getCodePath() + "/jacocoreport/index.html");
@@ -408,8 +432,26 @@ public class CodeCovServiceImpl implements CodeCovService {
                     ArrayList<String> childReportList = new ArrayList<>();
                     for (String module : moduleList) {
                         StringBuilder buildertmp = new StringBuilder("java -jar " + JACOCO_PATH + " report ./jacoco.exec");
-                        buildertmp.append(" --sourcefiles ./" + module + "/src/main/java/");
-                        buildertmp.append(" --classfiles ./" + module + "/target/classes/com/");
+
+                        //todo 调试时先把local server的module写死，后续需要判断module的结构
+                        if (module.equals("local-server-print") || module.equals("local-server-print-domain") || module.equals("local-server-common") || module.equals("local-server-starter") || module.equals("local-server-app") || module.equals("local-server-infrastructure")) {
+                            buildertmp.append(" --sourcefiles ./" + module + "/src/main/java/");
+                            buildertmp.append(" --classfiles ./" + module + "/target/classes/");
+                        }
+                        else if(module.equals("local-server-management")){
+                            buildertmp.append(" --sourcefiles ./" + module + "/domain/src/main/java/");
+                            buildertmp.append(" --classfiles ./" + module + "/domain/target/classes/");
+
+                        }
+                        else {
+                            buildertmp.append(" --sourcefiles ./" + module + "/domain/src/main/java/");
+                            buildertmp.append(" --classfiles ./" + module + "/domain/target/classes/");
+                            buildertmp.append(" --sourcefiles ./" + module + "/infra/src/main/java/");
+                            buildertmp.append(" --classfiles ./" + module + "/infra/target/classes/");
+                        }
+
+
+
                         if (!StringUtils.isEmpty(coverageReport.getDiffMethod())) {
                             builder.append("--diffFile " + coverageReport.getDiffMethod());
                         }
@@ -505,12 +547,15 @@ public class CodeCovServiceImpl implements CodeCovService {
                 // 单模块的时候没有moduleList
                 if (subModule.isEmpty()) {
                     builder.append("--sourcefiles ./src/main/java/ ");
-                    builder.append("--classfiles ./target/classes/com/ ");
+                    builder.append("--classfiles ./domain/target/classes/ai/");
+                    builder.append("--classfiles ./infra/target/classes/ai/");
+
+
                 } else {
                     // 多模块
 
                     builder.append("--sourcefiles ./" + subModule + "/src/main/java/ ");
-                    builder.append("--classfiles ./" + subModule + "/target/classes/com/ ");
+                    builder.append("--classfiles ./" + subModule + "./infra/target/classes/ai/ ");
 
                 }
                 if (!StringUtils.isEmpty(diffFiles)) {
