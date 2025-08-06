@@ -1,7 +1,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xiaoju.basetech.dao.CoverageReportDao">
-    <resultMap id="coverageReportEntity" type="com.xiaoju.basetech.entity.CoverageReportEntity">
+<mapper namespace="ai.restosuite.qa.basetech.dao.CoverageReportDao">
+    <resultMap id="coverageReportEntity" type="ai.restosuite.qa.basetech.entity.CoverageReportEntity">
         <id column="id" property="id"/>
         <result column="job_record_uuid" property="uuid"/>
         <result column="request_status" property="requestStatus"/>
@@ -43,7 +43,7 @@
         limit #{num}
     </select>
 
-    <insert id="insertCoverageReportById" parameterType="com.xiaoju.basetech.entity.CoverageReportEntity">
+    <insert id="insertCoverageReportById" parameterType="ai.restosuite.qa.basetech.entity.CoverageReportEntity">
         INSERT INTO diff_coverage_report(
         `job_record_uuid`,
         `request_status`,
@@ -72,7 +72,7 @@
     </insert>
 
 
-    <update id="updateCoverageReportByDiffMethods" parameterType="com.xiaoju.basetech.entity.CoverageReportEntity">
+    <update id="updateCoverageReportByDiffMethods" parameterType="ai.restosuite.qa.basetech.entity.CoverageReportEntity">
         UPDATE diff_coverage_report
         SET
         `request_status`=#{coverageReportEntity.requestStatus},
@@ -107,7 +107,7 @@
     </update>
 
 
-    <update id="updateCoverageReportByReport" parameterType="com.xiaoju.basetech.entity.CoverageReportEntity">
+    <update id="updateCoverageReportByReport" parameterType="ai.restosuite.qa.basetech.entity.CoverageReportEntity">
         UPDATE diff_coverage_report
         SET
         `request_status`=#{coverageReportEntity.requestStatus},
